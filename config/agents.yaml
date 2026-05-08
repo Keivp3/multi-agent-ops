@@ -1,0 +1,42 @@
+agents:
+  data_agent:
+    role: "Data Extraction and Preprocessing Agent"
+    description: "Connects to data sources (databases, APIs, CSV files) and extracts/processes raw data"
+    tools:
+      - sql_executor
+      - api_client
+      - csv_parser
+    llm_required: false
+
+  analysis_agent:
+    role: "Data Analysis and Metrics Computation Agent"
+    description: "Performs metric calculations, trend analysis, YoY/MoM comparisons, and data aggregation"
+    tools:
+      - data_analysis_toolkit
+      - statistical_calculator
+    llm_required: true
+
+  report_agent:
+    role: "Report Generation Agent"
+    description: "Generates structured reports with text and charts in HTML/Markdown/PDF formats"
+    tools:
+      - chart_generator
+      - template_renderer
+    llm_required: true
+
+  alert_agent:
+    role: "Alert and Notification Agent"
+    description: "Detects anomalies, evaluates thresholds, and pushes alerts through multiple channels"
+    tools:
+      - rule_engine
+      - email_notifier
+      - webhook_notifier
+    llm_required: false
+
+  quality_agent:
+    role: "Data Quality Assurance Agent"
+    description: "Validates data quality including null checks, outlier detection, format validation, and report accuracy"
+    tools:
+      - quality_rules_engine
+      - validation_scripts
+    llm_required: true

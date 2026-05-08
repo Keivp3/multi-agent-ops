@@ -1,0 +1,75 @@
+app:
+  name: multi-agent-ops
+  debug: true
+  secret_key: change-this-in-production
+
+server:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins:
+    - http://localhost:3000
+    - http://localhost:5173
+
+database:
+  url: postgresql+asyncpg://postgres:postgres@localhost:5432/multi_agent_ops
+  echo: false
+
+redis:
+  url: redis://localhost:6379/0
+
+vector_store:
+  type: chroma
+  path: ./data/chroma
+  collection_name: agent_knowledge
+
+llm:
+  provider: ollama  # ollama | openai
+  ollama:
+    base_url: http://localhost:11434
+    model: qwen2.5:7b
+    temperature: 0.7
+    max_tokens: 4096
+  openai:
+    base_url: ""
+    api_key: ""
+    model: gpt-4o
+    temperature: 0.7
+    max_tokens: 4096
+
+storage:
+  report_dir: ./data/reports
+  log_dir: ./data/logs
+
+scheduler:
+  default_timezone: Asia/Shanghai
+
+agents:
+  data:
+    enabled: true
+    max_concurrent_tasks: 5
+  analysis:
+    enabled: true
+    max_concurrent_tasks: 3
+  report:
+    enabled: true
+    max_concurrent_tasks: 3
+  alert:
+    enabled: true
+    max_concurrent_tasks: 5
+  quality:
+    enabled: true
+    max_concurrent_tasks: 3
+
+notification:
+  email:
+    enabled: false
+    smtp_server: ""
+    smtp_port: 587
+    username: ""
+    password: ""
+  wecom:
+    enabled: false
+    webhook_url: ""
+  dingtalk:
+    enabled: false
+    webhook_url: ""
